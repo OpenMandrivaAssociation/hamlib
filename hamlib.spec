@@ -157,6 +157,9 @@ for the hamlib radio control library API.
 %autosetup -n Hamlib-4.7.2 -p1
 # SWIG 4.5 dropped the Python 2 PyInt_FromLong name.
 sed -i 's/PyInt_FromLong/PyLong_FromLong/g' bindings/hamlib.swg
+# AX_PROG_LUA's second argument is an exclusive upper bound.
+# [5.5] rejected Lua 5.5. autoreconf below regenerates configure.
+sed -i 's/AX_PROG_LUA(\[5\.2\], \[5\.5\])/AX_PROG_LUA([5.2], [5.6])/' configure.ac
 
 %build
 export CFLAGS="%{optflags}"
